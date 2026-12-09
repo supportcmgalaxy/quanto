@@ -3063,7 +3063,7 @@ function cmr_account_icon_shortcode() {
             align-items: center !important;
             justify-content: center !important;
             text-decoration: none;
-            color: #333; /* Default black for inner/blog headers */
+            color: #1A1C1E !important; /* Default black for all inner/blog/mobile headers */
             transition: color 0.3s ease;
             width: 40px !important;
             height: 40px !important;
@@ -3076,30 +3076,30 @@ function cmr_account_icon_shortcode() {
             line-height: 1 !important;
         }
 
-        /* Make login face white ONLY on home page (transparent dark hero header) */
+        /* Make login face white ONLY on home page desktop (transparent dark hero header) */
         body.home .cmr-account-link,
         body.home-page .cmr-account-link,
         body.page-id-14 .cmr-account-link {
-            color: #fff;
+            color: #fff !important;
         }
 
-        /* Keep black on mobile / blog header */
+        /* Keep black on mobile / blog header even on home page */
         #quanto-header-mobile .cmr-account-link,
         .blog-header-wrapper .cmr-account-link {
-            color: #333;
+            color: #1A1C1E !important;
         }
 
         .cmr-account-link:hover {
             color: #4820B0 !important;
         }
 
-        /* Force black when header is sticky */
+        /* Force black when header is sticky (including on home page) */
         .elementor-sticky--effects .cmr-account-link,
         .is-sticky .cmr-account-link,
         header.sticky .cmr-account-link,
         .intel-nav-fixed-js .cmr-account-link,
         .mas-sticky-header .cmr-account-link {
-            color: #333 !important;
+            color: #1A1C1E !important;
         }
         </style>
         <?php
@@ -3160,6 +3160,23 @@ function cmr_header_action_tooltips_script() {
                 });
             });
         }
+        function cmrUpdateAccountNavColor() {
+            var isHome = document.body.classList.contains('home') || document.body.classList.contains('home-page') || document.body.classList.contains('page-id-14');
+            document.querySelectorAll('.cmr-account-link').forEach(function(el) {
+                if (!isHome || el.closest('#quanto-header-mobile') || el.closest('.blog-header-wrapper')) {
+                    el.style.setProperty('color', '#1A1C1E', 'important');
+                    return;
+                }
+                if (window.scrollY > 50 || el.closest('.mas-sticky-header, .elementor-sticky--effects, .is-sticky, header.sticky, .intel-nav-fixed-js')) {
+                    el.style.setProperty('color', '#1A1C1E', 'important');
+                } else {
+                    el.style.setProperty('color', '#fff', 'important');
+                }
+            });
+        }
+        cmrUpdateAccountNavColor();
+        window.addEventListener('scroll', cmrUpdateAccountNavColor, { passive: true });
+
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', setupCmrHeaderTooltips);
         } else {
