@@ -3076,11 +3076,10 @@ function cmr_account_icon_shortcode() {
             line-height: 1 !important;
         }
 
-        /* Make login face white ONLY on main header / home page */
+        /* Make login face white ONLY on home page (transparent dark hero header) */
         body.home .cmr-account-link,
         body.home-page .cmr-account-link,
-        #quanto-header-desktop .cmr-account-link,
-        .main-header-wrapper .cmr-account-link {
+        body.page-id-14 .cmr-account-link {
             color: #fff;
         }
 
@@ -3098,7 +3097,8 @@ function cmr_account_icon_shortcode() {
         .elementor-sticky--effects .cmr-account-link,
         .is-sticky .cmr-account-link,
         header.sticky .cmr-account-link,
-        .intel-nav-fixed-js .cmr-account-link {
+        .intel-nav-fixed-js .cmr-account-link,
+        .mas-sticky-header .cmr-account-link {
             color: #333 !important;
         }
         </style>

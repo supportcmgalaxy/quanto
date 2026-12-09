@@ -52,6 +52,13 @@ function cmr_nav_cart_shortcode() {
         margin: 0 auto !important;
     }
 
+    .cmr-nav-cart-container.cmr-nav-cart-empty,
+    .cmr-nav-cart-container-black.cmr-nav-cart-empty,
+    .elementor-widget:has(.cmr-nav-cart-container.cmr-nav-cart-empty),
+    .elementor-widget:has(.cmr-nav-cart-container-black.cmr-nav-cart-empty) {
+        display: none !important;
+    }
+
     .cmr-nav-cart-badge {
         position: absolute !important;
         bottom: 2px !important;
@@ -72,7 +79,7 @@ function cmr_nav_cart_shortcode() {
     }
     </style>
     
-    <a href="<?php echo function_exists('wc_get_cart_url') ? esc_url(wc_get_cart_url()) : '#'; ?>" class="cmr-nav-cart-container cmr-has-tooltip" aria-label="Cart">
+    <a href="<?php echo function_exists('wc_get_cart_url') ? esc_url(wc_get_cart_url()) : '#'; ?>" class="cmr-nav-cart-container cmr-has-tooltip<?php echo ($cart_count <= 0) ? ' cmr-nav-cart-empty' : ''; ?>" aria-label="Cart">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 8V6a4 4 0 0 0-8 0v2M4 9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -128,6 +135,13 @@ function cmr_nav_cart_black_shortcode() {
         display: block !important;
         margin: 0 auto !important;
     }
+    .cmr-nav-cart-container.cmr-nav-cart-empty,
+    .cmr-nav-cart-container-black.cmr-nav-cart-empty,
+    .elementor-widget:has(.cmr-nav-cart-container.cmr-nav-cart-empty),
+    .elementor-widget:has(.cmr-nav-cart-container-black.cmr-nav-cart-empty) {
+        display: none !important;
+    }
+
     .cmr-nav-cart-badge {
         position: absolute !important;
         bottom: 2px !important;
@@ -148,7 +162,7 @@ function cmr_nav_cart_black_shortcode() {
     }
     </style>
     
-    <a href="<?php echo function_exists('wc_get_cart_url') ? esc_url(wc_get_cart_url()) : '#'; ?>" class="cmr-nav-cart-container-black cmr-has-tooltip" aria-label="Cart">
+    <a href="<?php echo function_exists('wc_get_cart_url') ? esc_url(wc_get_cart_url()) : '#'; ?>" class="cmr-nav-cart-container-black cmr-has-tooltip<?php echo ($cart_count <= 0) ? ' cmr-nav-cart-empty' : ''; ?>" aria-label="Cart">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 8V6a4 4 0 0 0-8 0v2M4 9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -184,10 +198,18 @@ function cmr_nav_cart_initial_count() {
     ?>
     <script>
     (function() {
-        // Fix cached badge count on every page load
+        // Fix cached badge count & visibility on every page load
         var liveCount = <?php echo intval($live_count); ?>;
+        var hasItemsCookie = document.cookie.indexOf('woocommerce_items_in_cart=1') !== -1;
         var badges = document.querySelectorAll('.cmr-nav-cart-badge-count');
         badges.forEach(function(b) { b.textContent = liveCount; });
+        document.querySelectorAll('.cmr-nav-cart-container, .cmr-nav-cart-container-black').forEach(function(cart) {
+            if (liveCount > 0 || (liveCount === 0 && hasItemsCookie)) {
+                cart.classList.remove('cmr-nav-cart-empty');
+            } else {
+                cart.classList.add('cmr-nav-cart-empty');
+            }
+        });
 
         // Scroll color change for home page cart icon
         window.addEventListener('scroll', function() {

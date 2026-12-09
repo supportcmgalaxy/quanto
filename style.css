@@ -13984,6 +13984,14 @@ button.cmr-arrow-fixed .cmr-arrow-icon {
     vertical-align: middle !important;
 }
 
+/* Hide header cart icon & its Elementor wrapper when cart is empty */
+.cmr-nav-cart-container.cmr-nav-cart-empty,
+.cmr-nav-cart-container-black.cmr-nav-cart-empty,
+.elementor-widget:has(.cmr-nav-cart-container.cmr-nav-cart-empty),
+.elementor-widget:has(.cmr-nav-cart-container-black.cmr-nav-cart-empty) {
+    display: none !important;
+}
+
 /* More Details Arrow Icon Global Style */
 .cmr-wwt-card-link::after {
     display: none !important;

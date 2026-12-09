@@ -541,9 +541,13 @@ if ( ! function_exists( 'cmr_custom_cart_shortcode' ) ) {
                         if ( data.success ) {
                             cartApp.innerHTML = data.data.html;
                             bindCartEvents();
-                            // Update nav badge count from AJAX response
+                            // Update nav badge count & visibility from AJAX response
                             if (typeof data.data.cart_count !== 'undefined') {
-                                document.querySelectorAll('.cmr-nav-cart-badge-count').forEach(function(b) { b.textContent = data.data.cart_count; });
+                                if (typeof window.cmrSyncNavCart === 'function') {
+                                    window.cmrSyncNavCart(data.data.cart_count);
+                                } else {
+                                    document.querySelectorAll('.cmr-nav-cart-badge-count').forEach(function(b) { b.textContent = data.data.cart_count; });
+                                }
                             }
                             // Dispatch standard woo event so fragments (like header cart count) update
                             jQuery(document.body).trigger('wc_fragment_refresh');
