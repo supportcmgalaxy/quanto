@@ -13,10 +13,13 @@
         });
 
         document.querySelectorAll('.cmr-nav-cart-container, .cmr-nav-cart-container-black').forEach(function(cart) {
+            var widget = cart.closest('.elementor-widget');
             if (parsed > 0) {
                 cart.classList.remove('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'inline-flex', 'important');
             } else {
                 cart.classList.add('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'none', 'important');
             }
         });
     }
@@ -27,10 +30,13 @@
         var count = parseInt(badges[0].textContent, 10);
         if (isNaN(count) || count < 0) count = 0;
         document.querySelectorAll('.cmr-nav-cart-container, .cmr-nav-cart-container-black').forEach(function(cart) {
+            var widget = cart.closest('.elementor-widget');
             if (count > 0) {
                 cart.classList.remove('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'inline-flex', 'important');
             } else {
                 cart.classList.add('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'none', 'important');
             }
         });
     }

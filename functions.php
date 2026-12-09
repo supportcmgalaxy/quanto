@@ -3140,7 +3140,11 @@ function cmr_header_action_tooltips_script() {
                 document.querySelectorAll(sel).forEach(function(node) {
                     var widget = node.closest('.elementor-widget');
                     if (widget) {
-                        widget.style.setProperty('display', 'inline-flex', 'important');
+                        if (node.classList.contains('cmr-nav-cart-empty')) {
+                            widget.style.setProperty('display', 'none', 'important');
+                        } else {
+                            widget.style.setProperty('display', 'inline-flex', 'important');
+                        }
                         widget.style.setProperty('align-items', 'center', 'important');
                         widget.style.setProperty('justify-content', 'center', 'important');
                         widget.style.setProperty('vertical-align', 'middle', 'important');

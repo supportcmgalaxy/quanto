@@ -204,10 +204,13 @@ function cmr_nav_cart_initial_count() {
         var badges = document.querySelectorAll('.cmr-nav-cart-badge-count');
         badges.forEach(function(b) { b.textContent = liveCount; });
         document.querySelectorAll('.cmr-nav-cart-container, .cmr-nav-cart-container-black').forEach(function(cart) {
+            var widget = cart.closest('.elementor-widget');
             if (liveCount > 0 || (liveCount === 0 && hasItemsCookie)) {
                 cart.classList.remove('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'inline-flex', 'important');
             } else {
                 cart.classList.add('cmr-nav-cart-empty');
+                if (widget) widget.style.setProperty('display', 'none', 'important');
             }
         });
 
