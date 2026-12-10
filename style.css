@@ -1951,23 +1951,21 @@ body.single-post .elementor-element.elementor-element-5e656d6 > .e-con-inner {
 }
 
 .woocommerce ul.products li.product .star-rating {
-    display: inline-block !important;
-    vertical-align: middle !important;
+    display: block !important;
     margin-left: 30px !important;
-    margin-right: 14px !important;
+    margin-right: 30px !important;
     margin-top: 0 !important;
-    margin-bottom: 18px !important;
+    margin-bottom: 14px !important;
 }
 
 .woocommerce ul.products li.product .price {
-    display: inline-block !important;
-    vertical-align: middle !important;
-    padding-left: 0 !important;
+    display: block !important;
+    padding-left: 30px !important;
     padding-right: 30px !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     margin-top: 0 !important;
-    margin-bottom: 18px !important;
+    margin-bottom: 20px !important;
     line-height: 1.2 !important;
     box-sizing: border-box;
 }

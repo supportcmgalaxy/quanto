@@ -395,9 +395,21 @@ function cmr_market_updates_shortcode($atts) {
             font-family: 'Instrument Sans', sans-serif !important;
             max-width: 1280px;
             margin: 0 auto;
-            padding: 40px 16px;
+            padding: 40px 0;
             box-sizing: border-box;
             color: #111;
+        }
+
+        .cmr-market-updates-section::before,
+        .cmr-market-updates-section::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .cmr-market-updates-section {
+                padding: 40px 16px;
+            }
         }
 
         .cmr-mu-left {
