@@ -1932,90 +1932,54 @@ body.single-post .elementor-element.elementor-element-5e656d6 > .e-con-inner {
 
 
 
-.woocommerce ul.products li.product .product-category-breadcrumb,
-
-
-
-.woocommerce ul.products li.product .woocommerce-loop-product__title,
-
-
-
-.woocommerce ul.products li.product .price {
-
-
-
-    padding-left: 30px !important;
-
-
-
-    padding-right: 30px !important;
-
-
-
-    padding-bottom: 15px !important;
-
-
-
-    box-sizing: border-box;
-
-
-
+.woocommerce ul.products li.product {
+    display: flex !important;
+    flex-direction: column !important;
 }
 
+.woocommerce ul.products li.product .woocommerce-loop-product__link {
+    flex: 1 1 auto !important;
+    display: block !important;
+}
 
-
-
-
-
+.woocommerce ul.products li.product .product-category-breadcrumb,
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    padding-bottom: 15px !important;
+    box-sizing: border-box;
+}
 
 .woocommerce ul.products li.product .star-rating {
-
-
-
+    display: inline-block !important;
+    vertical-align: middle !important;
     margin-left: 30px !important;
-
-
-
-    margin-right: 30px !important;
-
-
-
-    margin-bottom: 15px !important;
-
-
-
+    margin-right: 14px !important;
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
 }
 
-
-
-
-
-
+.woocommerce ul.products li.product .price {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    padding-left: 0 !important;
+    padding-right: 30px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+    line-height: 1.2 !important;
+    box-sizing: border-box;
+}
 
 .woocommerce ul.products li.product .woocommerce-loop-product__buttons {
-
-
-
+    margin-top: auto !important;
+    padding-top: 8px !important;
     padding-left: 30px !important;
-
-
-
     padding-right: 30px !important;
-
-
-
     padding-bottom: 30px !important;
-
-
-
-    margin: 0 !important;
-
-
-
+    margin-bottom: 0 !important;
     box-sizing: border-box;
-
-
-
 }
 
 

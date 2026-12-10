@@ -7,6 +7,8 @@
 add_shortcode('cmr_foundation_scroll', 'cmr_foundation_scroll_shortcode');
 
 function cmr_foundation_scroll_shortcode($atts) {
+    global $cmr_foundation_scroll_rendered;
+    $cmr_foundation_scroll_rendered = true;
     ob_start();
     ?>
     <style>
@@ -226,6 +228,17 @@ function cmr_foundation_scroll_shortcode($atts) {
         </div>
     </div>
 
+    <?php
+    return ob_get_clean();
+}
+
+add_action( 'wp_footer', 'cmr_foundation_scroll_footer_script', 99 );
+function cmr_foundation_scroll_footer_script() {
+    global $cmr_foundation_scroll_rendered;
+    if ( empty( $cmr_foundation_scroll_rendered ) ) {
+        return;
+    }
+    ?>
     <script>
         (function() {
             function initFoundationScroll() {
@@ -285,7 +298,7 @@ function cmr_foundation_scroll_shortcode($atts) {
                         });
                     });
 
-                    // Native scroll-progress engine for Desktop (matches homepage [cmr_what_we_think])
+                    // Native scroll-progress engine for Desktop
                     let ticking = false;
                     function updateScrollProgress() {
                         ticking = false;
@@ -329,5 +342,4 @@ function cmr_foundation_scroll_shortcode($atts) {
         })();
     </script>
     <?php
-    return ob_get_clean();
 }
