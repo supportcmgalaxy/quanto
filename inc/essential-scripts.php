@@ -362,14 +362,6 @@ function quanto_optimize_homepage_performance() {
         wp_dequeue_style( 'jetpack-forms-layout' );
         wp_dequeue_style( 'classic-theme-styles' );
         wp_dequeue_style( 'elementor-icons-shared-0' );
-
-        if ( $is_cmr_home ) {
-            // Dequeue Contact Form 7 & reCAPTCHA on homepage (Homepage has no CF7 form)
-            wp_dequeue_script( 'contact-form-7' );
-            wp_dequeue_script( 'swv' );
-            wp_dequeue_script( 'google-recaptcha' );
-            wp_dequeue_script( 'wpcf7-recaptcha' );
-        }
     }
 }
 
@@ -397,16 +389,6 @@ add_action( 'wp_print_styles', function() {
         wp_dequeue_style( 'tablepress-default' );
     }
 }, 99999 );
-
-// Stop CF7 from enqueuing JS/CSS on the homepage
-add_filter( 'wpcf7_load_js', function( $load ) {
-    $is_home = function_exists( 'quanto_is_cmr_home' ) ? quanto_is_cmr_home() : ( is_front_page() || is_home() );
-    return ( $is_home && ! is_admin() ) ? false : $load;
-} );
-add_filter( 'wpcf7_load_css', function( $load ) {
-    $is_home = function_exists( 'quanto_is_cmr_home' ) ? quanto_is_cmr_home() : ( is_front_page() || is_home() );
-    return ( $is_home && ! is_admin() ) ? false : $load;
-} );
 
 // Strip unneeded CSS directly from HTML output and load non-critical/icon/below-the-fold CSS asynchronously
 add_filter( 'style_loader_tag', function( $html, $handle, $href, $media ) {
