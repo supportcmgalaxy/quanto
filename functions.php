@@ -2134,6 +2134,12 @@ function cmr_global_cta_banner_shortcode( $atts = array() ) {
             cmr_print_elementor_css($post_id);
         }
         echo '<style>
+        #cmr-global-cta-banner-section .elementor-element,
+        #cmr-global-cta-banner-section .elementor-motion-effects-layer,
+        .elementor-52927 .elementor-element,
+        .elementor-52927 .elementor-motion-effects-layer {
+            background-image: none !important;
+        }
         @media (max-width: 768px) {
             #cmr-global-cta-banner-section h1,
             #cmr-global-cta-banner-section h2,

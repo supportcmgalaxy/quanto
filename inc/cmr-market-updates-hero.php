@@ -90,11 +90,24 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
         ob_start();
         ?>
         <style>
+            [data-id="d1bbc52"],
+            [data-id="d1bbc52"] > .e-con-inner {
+                padding-top: 0 !important;
+                margin-top: 0 !important;
+            }
+            [data-id="fa551ca"],
+            [data-id="fa551ca"] > .elementor-widget-container,
+            [data-id="fa551ca"] .elementor-shortcode {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
             .cmr-mu-hero-wrap {
                 font-family: 'Instrument Sans', sans-serif !important;
+                width: 100%;
                 max-width: 1280px;
-                margin: 60px auto;
+                margin: 15px auto 60px auto;
                 padding: 0 20px;
+                box-sizing: border-box;
                 text-align: center;
             }
             .cmr-mu-hero-breadcrumbs {
@@ -213,10 +226,12 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
             }
             .cmr-mu-slider-track {
                 display: flex;
+                width: 100%;
                 transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
             }
             .cmr-mu-slide {
                 flex: 0 0 90%;
+                width: 90%;
                 margin-right: 30px;
                 display: flex;
                 background: #F8F9FB;
@@ -227,6 +242,7 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
             
             .cmr-mu-slide-img {
                 flex: 0 0 55%;
+                min-height: 400px;
                 position: relative;
                 overflow: hidden;
             }
@@ -394,9 +410,13 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
                 .cmr-mu-slide {
                     flex-direction: column;
                     flex: 0 0 100%;
+                    width: 100%;
                     margin-right: 0;
                 }
                 .cmr-mu-slide-img {
+                    flex: none;
+                    width: 100%;
+                    min-height: 250px;
                     height: 250px;
                 }
                 .cmr-mu-slide-content {
