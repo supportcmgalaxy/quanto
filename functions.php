@@ -2134,10 +2134,13 @@ function cmr_global_cta_banner_shortcode( $atts = array() ) {
             cmr_print_elementor_css($post_id);
         }
         echo '<style>
-        #cmr-global-cta-banner-section .elementor-element,
+        #cmr-global-cta-banner-section .e-con,
+        #cmr-global-cta-banner-section .elementor-section,
         #cmr-global-cta-banner-section .elementor-motion-effects-layer,
-        .elementor-52927 .elementor-element,
+        .elementor-52927 .e-con,
+        .elementor-52927 .elementor-section,
         .elementor-52927 .elementor-motion-effects-layer {
+            background-color: transparent !important;
             background-image: none !important;
         }
         @media (max-width: 768px) {
