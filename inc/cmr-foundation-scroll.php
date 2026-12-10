@@ -51,9 +51,23 @@ function cmr_foundation_scroll_shortcode($atts) {
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            z-index: 2;
-            padding-top: 140px !important;
-            padding-bottom: 140px !important;
+            z-index: 10;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+        }
+
+        @media (min-width: 769px) {
+            .cmr-foundation-wrap {
+                height: 220vh !important;
+            }
+            .cmr-foundation-panel {
+                position: -webkit-sticky !important;
+                position: sticky !important;
+                top: 140px !important;
+            }
+            body.admin-bar .cmr-foundation-panel {
+                top: 172px !important;
+            }
         }
 
         .cmr-foundation-inner {
@@ -213,105 +227,106 @@ function cmr_foundation_scroll_shortcode($atts) {
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Failsafe wait for GSAP
+        (function() {
             function initFoundationScroll() {
-                if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-                    setTimeout(initFoundationScroll, 50);
-                    return;
-                }
-                
-                // If on mobile, ignore GSAP pinning entirely for better UX
-                if (window.innerWidth <= 768) {
-                    initMobileFoundation();
-                    return;
-                }
-                
-                gsap.registerPlugin(ScrollTrigger);
-                
                 const wraps = document.querySelectorAll('.cmr-foundation-wrap');
-                
+
                 wraps.forEach(wrap => {
+                    if (wrap.getAttribute('data-cmr-foundation-init') === '1') return;
+                    wrap.setAttribute('data-cmr-foundation-init', '1');
+
+                    // Ensure ancestor Elementor containers do not clip position:sticky
+                    let parent = wrap.parentElement;
+                    while (parent && parent !== document.body) {
+                        const cs = window.getComputedStyle(parent);
+                        if (cs.overflow === 'hidden' || cs.overflowY === 'hidden') {
+                            parent.style.setProperty('overflow', 'visible', 'important');
+                        }
+                        parent = parent.parentElement;
+                    }
+
                     const panel = wrap.querySelector('.cmr-foundation-panel');
                     const blocks = wrap.querySelectorAll('.cmr-foundation-block');
                     const navItems = wrap.querySelectorAll('.cmr-foundation-nav-item');
                     const totalBlocks = blocks.length;
-                    
+
                     if (totalBlocks <= 1) return;
-                    
-                    // Set scroll duration (amount of pinning) - relaxed so user can comfortably read each slide
-                    const scrollDuration = totalBlocks * 350;
-                    
-                    ScrollTrigger.create({
-                        trigger: wrap,
-                        start: "top top+=80", // Account for sticky headers if any
-                        end: "+=" + scrollDuration,
-                        pin: panel,
-                        scrub: 0.5, // Smooth easing for pleasant scrolling
-                        onUpdate: self => {
-                            // Calculate current active slide index based on progress
-                            let rawIndex = self.progress * totalBlocks;
-                            let idx = Math.min(totalBlocks - 1, Math.floor(rawIndex));
-                            
-                            // Prevent precision issues at the very end
-                            if (self.progress > 0.99) idx = totalBlocks - 1;
-                            
-                            // Update active classes and aria-selected
-                            navItems.forEach((m, i) => {
-                                const isActive = i === idx;
-                                m.classList.toggle("active", isActive);
-                                m.setAttribute("aria-selected", isActive ? "true" : "false");
-                            });
-                            blocks.forEach((s, i) => s.classList.toggle("show", i === idx));
-                        }
-                    });
-                    
-                    // Click handlers for menu items to switch active slide and scroll smoothly
+
+                    let currentIdx = 0;
+
+                    function setActiveBlock(idx) {
+                        if (idx === currentIdx && blocks[idx] && blocks[idx].classList.contains('show')) return;
+                        currentIdx = idx;
+                        navItems.forEach((m, i) => {
+                            const isActive = i === idx;
+                            m.classList.toggle('active', isActive);
+                            m.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                        });
+                        blocks.forEach((s, i) => s.classList.toggle('show', i === idx));
+                    }
+
+                    // Click handlers for menu items (works on both desktop and mobile)
                     navItems.forEach((item, i) => {
                         item.addEventListener('click', function() {
-                            navItems.forEach(m => {
-                                m.classList.remove('active');
-                                m.setAttribute('aria-selected', 'false');
-                            });
-                            blocks.forEach(s => s.classList.remove('show'));
-                            item.classList.add('active');
-                            item.setAttribute('aria-selected', 'true');
-                            if (blocks[i]) blocks[i].classList.add('show');
+                            setActiveBlock(i);
 
-                            const st = ScrollTrigger.getAll().find(t => t.trigger === wrap);
-                            if (st) {
-                                const targetY = st.start + (i / (totalBlocks - 1 || 1)) * (st.end - st.start);
-                                window.scrollTo({ top: targetY, behavior: 'smooth' });
+                            if (window.innerWidth > 768 && panel) {
+                                const rect = wrap.getBoundingClientRect();
+                                const panelH = panel.offsetHeight;
+                                const scrollable = rect.height - panelH;
+                                if (scrollable > 0) {
+                                    const wrapTop = window.scrollY + rect.top;
+                                    const isBar = document.body.classList.contains('admin-bar');
+                                    const stickyTop = isBar ? 172 : 140;
+                                    const targetY = wrapTop - stickyTop + (i / Math.max(1, totalBlocks - 1)) * scrollable + 5;
+                                    window.scrollTo({ top: targetY, behavior: 'smooth' });
+                                }
                             }
                         });
                     });
+
+                    // Native scroll-progress engine for Desktop (matches homepage [cmr_what_we_think])
+                    let ticking = false;
+                    function updateScrollProgress() {
+                        ticking = false;
+                        if (window.innerWidth <= 768 || !panel) return;
+
+                        const rect = wrap.getBoundingClientRect();
+                        const panelH = panel.offsetHeight;
+                        const scrollable = rect.height - panelH;
+                        if (scrollable <= 0) return;
+
+                        const isBar = document.body.classList.contains('admin-bar');
+                        const stickyTop = isBar ? 172 : 140;
+                        const scrolled = stickyTop - rect.top;
+                        const progress = Math.max(0, Math.min(1, scrolled / scrollable));
+
+                        let idx = Math.min(totalBlocks - 1, Math.floor(progress * totalBlocks));
+                        if (progress >= 0.98) idx = totalBlocks - 1;
+
+                        setActiveBlock(idx);
+                    }
+
+                    function requestUpdate() {
+                        if (!ticking) {
+                            window.requestAnimationFrame(updateScrollProgress);
+                            ticking = true;
+                        }
+                    }
+
+                    window.addEventListener('scroll', requestUpdate, { passive: true });
+                    window.addEventListener('resize', requestUpdate, { passive: true });
+                    requestUpdate();
                 });
             }
-            
-            function initMobileFoundation() {
-                const wraps = document.querySelectorAll('.cmr-foundation-wrap');
-                wraps.forEach(wrap => {
-                    const blocks = wrap.querySelectorAll('.cmr-foundation-block');
-                    const navItems = wrap.querySelectorAll('.cmr-foundation-nav-item');
-                    
-                    navItems.forEach((item, i) => {
-                        item.addEventListener('click', function() {
-                            navItems.forEach(m => {
-                                m.classList.remove('active');
-                                m.setAttribute('aria-selected', 'false');
-                            });
-                            blocks.forEach(s => s.classList.remove('show'));
-                            
-                            this.classList.add('active');
-                            this.setAttribute('aria-selected', 'true');
-                            blocks[i].classList.add('show');
-                        });
-                    });
-                });
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initFoundationScroll);
+            } else {
+                initFoundationScroll();
             }
-            
-            initFoundationScroll();
-        });
+            window.addEventListener('load', initFoundationScroll);
+        })();
     </script>
     <?php
     return ob_get_clean();

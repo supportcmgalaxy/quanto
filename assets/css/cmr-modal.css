@@ -254,7 +254,7 @@ body.modal-open {
     font-family: 'Instrument Sans', sans-serif !important;
 }
 
-/* Ensure FontAwesome and Icon fonts are preserved across all modals */
+/* Ensure FontAwesome fonts are preserved across all modals without breaking eicons/remixicons */
 .elementor-popup-modal [class*="fa-"],
 .elementor-popup-modal .fa,
 .elementor-popup-modal .fas,
@@ -263,8 +263,8 @@ body.modal-open {
 .elementor-popup-modal .fa-solid,
 .elementor-popup-modal .fa-regular,
 .elementor-popup-modal .fa-brands,
-.elementor-popup-modal i,
-.elementor-popup-modal .elementor-icon-list-icon i,
+.elementor-popup-modal i[class*="fa-"],
+.elementor-popup-modal .elementor-icon-list-icon i[class*="fa-"],
 .modal [class*="fa-"],
 .modal .fa,
 .modal .fas,
@@ -519,7 +519,10 @@ body.modal-open {
 .elementor-7637 .elementor-element-a35c3d8 .elementor-icon-list-icon,
 .elementor-7832 .elementor-element-2122c0a .elementor-icon-list-icon,
 .elementor-7849 .elementor-element-bb13090 .elementor-icon-list-icon,
-.elementor-popup-modal .elementor-icon-list-icon {
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon,
+.elementor-popup-modal .elementor-element-2f9a6aa .elementor-icon-list-icon,
+.elementor-popup-modal .elementor-element-3d97663 .elementor-icon-list-icon {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -534,11 +537,11 @@ body.modal-open {
     line-height: 1 !important;
 }
 
-.elementor-popup-modal .elementor-icon-list-icon i,
-.elementor-popup-modal .elementor-icon-list-icon [class*="fa-"],
-.elementor-popup-modal .elementor-icon-list-icon .fa,
-.elementor-popup-modal .elementor-icon-list-icon .fas,
-.elementor-popup-modal .elementor-icon-list-icon .far {
+.elementor-popup-modal .elementor-element-c1e30ed .elementor-icon-list-icon i,
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon i,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon i,
+.elementor-popup-modal .elementor-element-2f9a6aa .elementor-icon-list-icon i,
+.elementor-popup-modal .elementor-element-3d97663 .elementor-icon-list-icon i {
     font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', 'FontAwesome' !important;
     font-weight: 900 !important;
     font-style: normal !important;
@@ -548,7 +551,11 @@ body.modal-open {
     line-height: 1 !important;
 }
 
-.elementor-popup-modal .elementor-icon-list-icon svg {
+.elementor-popup-modal .elementor-element-c1e30ed .elementor-icon-list-icon svg,
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon svg,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon svg,
+.elementor-popup-modal .elementor-element-2f9a6aa .elementor-icon-list-icon svg,
+.elementor-popup-modal .elementor-element-3d97663 .elementor-icon-list-icon svg {
     display: inline-block !important;
     width: 16px !important;
     height: 16px !important;
@@ -557,14 +564,20 @@ body.modal-open {
     vertical-align: middle !important;
 }
 
-.elementor-popup-modal .elementor-icon-list-icon svg path,
-.elementor-popup-modal .elementor-icon-list-icon svg circle,
-.elementor-popup-modal .elementor-icon-list-icon svg g {
+.elementor-popup-modal .elementor-element-c1e30ed .elementor-icon-list-icon svg path,
+.elementor-popup-modal .elementor-element-c1e30ed .elementor-icon-list-icon svg circle,
+.elementor-popup-modal .elementor-element-c1e30ed .elementor-icon-list-icon svg g,
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon svg path,
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon svg circle,
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-icon svg g,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon svg path,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon svg circle,
+.elementor-popup-modal .elementor-element-5f053ae .elementor-icon-list-icon svg g {
     fill: #ffffff !important;
 }
 
-/* Fallback icons if icon list item has empty icon container */
-.elementor-popup-modal .elementor-icon-list-item:nth-child(1) .elementor-icon-list-icon:empty::before {
+/* Fallback icons if icon list item has empty icon container (scoped to left info column only) */
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-item:nth-child(1) .elementor-icon-list-icon:empty::before {
     content: "\f201" !important; /* fa-chart-line */
     font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome" !important;
     font-weight: 900 !important;
@@ -573,7 +586,7 @@ body.modal-open {
     display: block !important;
 }
 
-.elementor-popup-modal .elementor-icon-list-item:nth-child(2) .elementor-icon-list-icon:empty::before {
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-item:nth-child(2) .elementor-icon-list-icon:empty::before {
     content: "\f0c0" !important; /* fa-users */
     font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome" !important;
     font-weight: 900 !important;
@@ -582,7 +595,7 @@ body.modal-open {
     display: block !important;
 }
 
-.elementor-popup-modal .elementor-icon-list-item:nth-child(3) .elementor-icon-list-icon:empty::before {
+.elementor-popup-modal .elementor-element-fc8da81 .elementor-icon-list-item:nth-child(3) .elementor-icon-list-icon:empty::before {
     content: "\f1ad" !important; /* fa-building */
     font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome" !important;
     font-weight: 900 !important;

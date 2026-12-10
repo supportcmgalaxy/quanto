@@ -4486,6 +4486,8 @@ html body .quanto-service-box4:hover .quanto-link-btn i,
 
 /* MOBILE VIEW (max-width: 991.98px) - Clean Card Layout */
 @media only screen and (max-width: 991.98px) {
+  html body div.elementor-element.elementor-widget-quanto_services .quanto-service-box4,
+  html body .quanto-service-box4,
   .quanto-service-box4 {
     background-color: #F8F9FA !important;
     border: none !important;
@@ -4500,6 +4502,8 @@ html body .quanto-service-box4:hover .quanto-link-btn i,
     gap: 0 !important;
   }
 
+  html body div.elementor-element.elementor-widget-quanto_services .quanto-service-box4:last-child,
+  html body .quanto-service-box4:last-child,
   .quanto-service-box4:last-child {
     border-bottom: none !important;
     margin-bottom: 0 !important;
@@ -4534,6 +4538,7 @@ html body .quanto-service-box4:hover .quanto-link-btn i,
     order: 3 !important;
     max-width: 100% !important;
     width: 100% !important;
+    margin-left: 0 !important;
   }
 
   .quanto-service-box4 .service-info p {
