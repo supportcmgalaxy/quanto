@@ -422,7 +422,6 @@ add_filter( 'style_loader_tag', function( $html, $handle, $href, $media ) {
     }
     if ( $is_cmr_home ) {
         $global_blocked = array_merge( $global_blocked, array(
-            'remixicon',
             'swiper-bundle',
             'quanto-blog-style',
             'tablepress-default',
@@ -438,7 +437,7 @@ add_filter( 'style_loader_tag', function( $html, $handle, $href, $media ) {
         strpos( $html, 'animate.css' ) !== false ||
         strpos( $html, 'swiper' ) !== false ||
         ( ! $is_woo_page && ( strpos( $html, 'wc-blocks.css' ) !== false || strpos( $html, 'xoo-aff' ) !== false || strpos( $html, 'xoo-el' ) !== false ) ) ||
-        ( $is_cmr_home && ( strpos( $html, 'remixicon' ) !== false || strpos( $html, 'cmr-sticky-nav.css' ) !== false || strpos( $html, 'wcf-addons.min.css' ) !== false || strpos( $html, 'mas-animation.css' ) !== false ) )
+        ( $is_cmr_home && ( strpos( $html, 'cmr-sticky-nav.css' ) !== false || strpos( $html, 'wcf-addons.min.css' ) !== false || strpos( $html, 'mas-animation.css' ) !== false ) )
     );
 
     if ( in_array( $handle, $global_blocked, true ) || $is_blocked_src ) {

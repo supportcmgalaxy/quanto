@@ -50,6 +50,14 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+    height: 100%;
+}
+
+.intel-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
 }
 
 .intel-card-img {
@@ -152,7 +160,6 @@
     line-height: 1.6;
     color: #555;
     margin-bottom: 25px;
-    flex-grow: 1;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -160,6 +167,7 @@
 }
 
 .intel-read-more {
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;

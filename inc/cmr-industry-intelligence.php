@@ -182,7 +182,7 @@ if ( ! function_exists( 'cmr_industry_intelligence_shortcode' ) ) {
                                 <div class="intel-excerpt">
                                     <?php 
                                     $p_id = $insight_post->ID;
-                                    $excerpt = function_exists( 'quanto_get_clean_post_excerpt' ) ? quanto_get_clean_post_excerpt( $p_id, 15 ) : wp_trim_words( get_the_excerpt( $p_id ), 15, '...' );
+                                    $excerpt = function_exists( 'quanto_get_clean_post_excerpt' ) ? quanto_get_clean_post_excerpt( $p_id, 26 ) : wp_trim_words( get_the_excerpt( $p_id ), 26, '...' );
                                     echo wp_kses_post( $excerpt ); 
                                     ?>
                                 </div>
