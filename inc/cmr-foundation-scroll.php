@@ -54,7 +54,7 @@ function cmr_foundation_scroll_shortcode($atts) {
             align-items: flex-start;
             justify-content: center;
             z-index: 10;
-            padding-top: 60px !important;
+            padding-top: 120px !important;
             padding-bottom: 60px !important;
         }
 
