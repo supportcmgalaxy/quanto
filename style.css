@@ -14107,6 +14107,57 @@ html body header.sticky .download-btn .elementor-button svg path {
     stroke-width: 0 !important;
 }
 
+/* ==========================================================================
+   Header: Vertically center CMR logo with nav menu & right CTA/icons
+   ========================================================================== */
+.elementor-6436 .elementor-element-88e448f > .e-con-inner,
+.elementor-8920 .elementor-element-bea96aa > .e-con-inner {
+    align-items: center !important;
+}
+
+.elementor-6436 .elementor-element-2ec5f25,
+.elementor-8920 .elementor-element-5f97056 {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    align-self: center !important;
+}
+
+.elementor-6436 .elementor-element-7ed4f5b > .elementor-widget-container,
+.elementor-8920 .elementor-element-7ce6023 > .elementor-widget-container,
+header .header-logo,
+.header .header-logo,
+.elementor-widget-quantologo .header-logo {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+header .header-logo a,
+.header .header-logo a,
+.elementor-widget-quantologo .header-logo a {
+    display: flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+}
+
+.elementor-6436 .elementor-element-200fa94,
+.elementor-8920 .elementor-element-219e18d {
+    align-items: center !important;
+}
+
+/* ==========================================================================
+   Footer: Set main footer container background to pure black
+   ========================================================================== */
+html body .elementor .e-ba501f5-d6b8384,
+html body .elementor-13499 .elementor-element-ba501f5 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+
+
 
 
 
