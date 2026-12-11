@@ -222,13 +222,16 @@ if ( ! function_exists( 'cmr_viewpoints_hero_shortcode' ) ) {
                 display: flex;
                 background: #F8F9FB;
                 border: 1px solid #eaeaea;
-                min-height: 400px;
+                height: 420px;
+                min-height: 420px;
+                overflow: hidden;
                 text-align: left;
             }
             
             .cmr-vp-slide-img {
                 flex: 0 0 55%;
-                min-height: 400px;
+                height: 100%;
+                min-height: 420px;
                 position: relative;
                 overflow: hidden;
             }

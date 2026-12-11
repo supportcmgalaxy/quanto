@@ -95,6 +95,9 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
                 padding-top: 0 !important;
                 margin-top: 0 !important;
             }
+            .elementor-widget-shortcode:has(.cmr-mu-hero-wrap),
+            .elementor-widget-shortcode:has(.cmr-mu-hero-wrap) > .elementor-widget-container,
+            .elementor-widget-shortcode:has(.cmr-mu-hero-wrap) .elementor-shortcode,
             [data-id="fa551ca"],
             [data-id="fa551ca"] > .elementor-widget-container,
             [data-id="fa551ca"] .elementor-shortcode {
@@ -236,13 +239,16 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
                 display: flex;
                 background: #F8F9FB;
                 border: 1px solid #eaeaea;
-                min-height: 400px;
+                height: 420px;
+                min-height: 420px;
+                overflow: hidden;
                 text-align: left;
             }
             
             .cmr-mu-slide-img {
                 flex: 0 0 55%;
-                min-height: 400px;
+                height: 100%;
+                min-height: 420px;
                 position: relative;
                 overflow: hidden;
             }
@@ -411,6 +417,8 @@ if ( ! function_exists( 'cmr_market_updates_hero_shortcode' ) ) {
                     flex-direction: column;
                     flex: 0 0 100%;
                     width: 100%;
+                    height: auto;
+                    min-height: 0;
                     margin-right: 0;
                 }
                 .cmr-mu-slide-img {
