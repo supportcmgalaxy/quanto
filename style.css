@@ -14060,4 +14060,42 @@ html body .elementor-element.elementor-element-5e656d6 > .elementor-element-f0b0
     display: none !important;
 }
 
+/* ==========================================================================
+   Footer Social Icons: Center-align YouTube, LinkedIn, Facebook & X uniformly
+   ========================================================================== */
+.elementor-13499 .elementor-element-26bbc75 > .e-div-block-base {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon-wrapper,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image .elementor-widget-container,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image .wcf--image,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon svg,
+.elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image img {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+}
+
+
 
