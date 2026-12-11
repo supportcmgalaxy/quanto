@@ -81,13 +81,16 @@ if ( ! function_exists( 'cmr_market_updates_insights_shortcode' ) ) {
                 flex-wrap: wrap;
             }
             .cmr-mui-filter-btn {
-                padding: 8px 20px;
+                padding: 6px 16px;
                 border: 1px solid #ddd;
                 border-radius: 30px;
                 background: #fff;
                 color: #333;
-                font-size: 14px;
+                font-size: 13px;
                 font-weight: 500;
+                line-height: 1.25;
+                height: auto;
+                min-height: 0;
                 cursor: pointer;
                 transition: all 0.2s ease;
                 font-family: inherit;
@@ -107,7 +110,8 @@ if ( ! function_exists( 'cmr_market_updates_insights_shortcode' ) ) {
             }
             .cmr-mui-search-wrap input {
                 width: 100%;
-                padding: 8px 40px 8px 20px;
+                height: 44px;
+                padding: 0 44px 0 18px;
                 border: 1px solid #ddd;
                 border-radius: 30px;
                 font-size: 14px;
@@ -121,7 +125,8 @@ if ( ! function_exists( 'cmr_market_updates_insights_shortcode' ) ) {
             .cmr-mui-search-icon {
                 position: absolute;
                 right: 5px;
-                top: 8px;
+                top: 50%;
+                transform: translateY(-50%);
                 width: 32px;
                 height: 32px;
                 background: #6d4bdf;
