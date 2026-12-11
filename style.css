@@ -14097,5 +14097,16 @@ html body .elementor-element.elementor-element-5e656d6 > .elementor-element-f0b0
     margin: 0 !important;
 }
 
+/* ==========================================================================
+   Sticky Header: Keep Talk to Analyst arrow crisp (remove extra stroke)
+   ========================================================================== */
+html body .mas-sticky-header .download-btn .elementor-button svg path,
+html body .elementor-sticky--effects .download-btn .elementor-button svg path,
+html body header.sticky .download-btn .elementor-button svg path {
+    stroke: none !important;
+    stroke-width: 0 !important;
+}
+
+
 
 
