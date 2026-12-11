@@ -81,11 +81,19 @@ if ( ! function_exists( 'cmr_viewpoints_hero_shortcode' ) ) {
         ob_start();
         ?>
         <style>
+            .elementor-widget-shortcode:has(.cmr-vp-hero-wrap),
+            .elementor-widget-shortcode:has(.cmr-vp-hero-wrap) > .elementor-widget-container,
+            .elementor-widget-shortcode:has(.cmr-vp-hero-wrap) .elementor-shortcode {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
             .cmr-vp-hero-wrap {
                 font-family: 'Instrument Sans', sans-serif !important;
+                width: 100%;
                 max-width: 1280px;
-                margin: 60px auto;
+                margin: 15px auto 60px auto;
                 padding: 0 20px;
+                box-sizing: border-box;
                 text-align: center;
             }
             .cmr-vp-hero-breadcrumbs {
@@ -204,10 +212,12 @@ if ( ! function_exists( 'cmr_viewpoints_hero_shortcode' ) ) {
             }
             .cmr-vp-slider-track {
                 display: flex;
+                width: 100%;
                 transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
             }
             .cmr-vp-slide {
                 flex: 0 0 90%;
+                width: 90%;
                 margin-right: 30px;
                 display: flex;
                 background: #F8F9FB;
@@ -218,6 +228,7 @@ if ( ! function_exists( 'cmr_viewpoints_hero_shortcode' ) ) {
             
             .cmr-vp-slide-img {
                 flex: 0 0 55%;
+                min-height: 400px;
                 position: relative;
                 overflow: hidden;
             }

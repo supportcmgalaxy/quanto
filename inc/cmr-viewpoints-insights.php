@@ -81,12 +81,12 @@ if ( ! function_exists( 'cmr_viewpoints_insights_shortcode' ) ) {
                 flex-wrap: wrap;
             }
             .cmr-vpi-filter-btn {
-                padding: 6px 16px;
+                padding: 8px 18px;
                 border: 1px solid #ddd;
                 border-radius: 30px;
                 background: #fff;
                 color: #333;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 500;
                 line-height: 1.25;
                 height: auto;
