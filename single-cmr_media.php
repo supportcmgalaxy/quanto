@@ -399,10 +399,7 @@ while ( have_posts() ) :
 
 <?php
 $audio_only = get_post_meta( get_the_ID(), '_cmr_media_audio_only', true );
-$is_youtube_url = strpos($media_url, 'youtube.com') !== false || strpos($media_url, 'youtu.be') !== false;
-$is_video_file = (bool) preg_match('/\.(mp4|webm|mov|m4v)$/i', $media_url);
-$is_audio_file = (bool) preg_match('/\.(mp3|wav|ogg|m4a)$/i', $media_url);
-$is_audio_post = $is_audio_file || $audio_only === '1' || (strtoupper($media_type) === 'PODCAST' && !$is_youtube_url && !$is_video_file);
+$is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|wav|ogg|m4a)$/i', $media_url) || $audio_only === '1';
 
 // Use the provided media url directly
 ?>
