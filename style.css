@@ -14156,6 +14156,19 @@ html body .elementor-13499 .elementor-element-ba501f5 {
     background-color: #000000 !important;
 }
 
+/* ==========================================================================
+   Header 8920 (Mobile): Use 10px top/bottom and 0px left/right padding
+   ========================================================================== */
+@media (max-width: 767px) {
+    html body .elementor-8920 .elementor-element.elementor-element-bea96aa {
+        --padding-top: 10px !important;
+        --padding-bottom: 10px !important;
+        --padding-left: 0px !important;
+        --padding-right: 0px !important;
+    }
+}
+
+
 
 
 
