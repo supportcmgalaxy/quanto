@@ -298,7 +298,7 @@ while ( have_posts() ) :
     }
     .cmr-audio-player-box {
         background: #fff;
-        border: 4px solid #00A3FF;
+        border: none;
         padding: 35px 30px;
         display: flex;
         align-items: center;
@@ -460,7 +460,7 @@ $is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|
             </div>
             <?php 
             $is_youtube = strpos($media_url, 'youtube.com') !== false || strpos($media_url, 'youtu.be') !== false;
-            if ($is_youtube && $audio_only === '1'): 
+            if ($is_youtube): 
                 $video_id = '';
                 if ( preg_match( '%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})%i', $media_url, $match ) ) {
                     $video_id = $match[1];
@@ -831,19 +831,21 @@ endwhile;
             var ytAudioPlayer = null;
             var ytDuration = 0;
             var ytTimeUpdateInterval = null;
-            
-            // Ensure YT API is loaded
-            if (typeof YT === 'undefined' || typeof YT.Player === 'undefined') {
-                var tag = document.createElement('script');
-                tag.src = "https://www.youtube.com/iframe_api";
-                var firstScriptTag = document.getElementsByTagName('script')[0];
-                firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-                window.onYouTubeIframeAPIReady = initInvisibleYt;
-            } else {
+            var ytReady = false;
+            var pendingPlay = false;
+
+            if (typeof YT !== 'undefined' && typeof YT.Player !== 'undefined') {
                 initInvisibleYt();
+            } else {
+                var prevYtReady = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function() {
+                    if (typeof prevYtReady === 'function') prevYtReady();
+                    initInvisibleYt();
+                };
             }
 
             function initInvisibleYt() {
+                if (ytAudioPlayer) return;
                 ytAudioPlayer = new YT.Player('cmr-yt-invisible-player', {
                     height: '1',
                     width: '1',
@@ -851,9 +853,14 @@ endwhile;
                     playerVars: { 'playsinline': 1, 'controls': 0 },
                     events: {
                         'onReady': function(event) {
+                            ytReady = true;
                             player = ytAudioPlayer; // map to global player variable
                             ytDuration = ytAudioPlayer.getDuration();
                             uiUpdateTotalTime(ytDuration);
+                            if (pendingPlay) {
+                                pendingPlay = false;
+                                ytAudioPlayer.playVideo();
+                            }
                         },
                         'onStateChange': function(event) {
                             if (event.data == YT.PlayerState.PLAYING) {
@@ -882,13 +889,15 @@ endwhile;
             
             if (playBtn) {
                 playBtn.addEventListener('click', function() {
-                    if (ytAudioPlayer && ytAudioPlayer.getPlayerState) {
+                    if (ytAudioPlayer && ytReady && ytAudioPlayer.getPlayerState) {
                         var state = ytAudioPlayer.getPlayerState();
                         if (state == YT.PlayerState.PLAYING) {
                             ytAudioPlayer.pauseVideo();
                         } else {
                             ytAudioPlayer.playVideo();
                         }
+                    } else {
+                        pendingPlay = true;
                     }
                 });
             }
