@@ -249,6 +249,8 @@ while ( have_posts() ) :
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(0,0,0,0.65);
+        z-index: 1;
+        transition: opacity 0.35s ease;
     }
     .cmr-audio-banner-content {
         position: relative;
@@ -257,6 +259,31 @@ while ( have_posts() ) :
         color: #fff;
         padding: 0 20px;
         max-width: 900px;
+        transition: opacity 0.35s ease;
+    }
+    .cmr-banner-yt-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+    }
+    .cmr-banner-yt-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    .cmr-audio-banner.is-video-playing .cmr-audio-banner-overlay,
+    .cmr-audio-banner.is-video-playing .cmr-audio-banner-content {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .cmr-audio-banner.is-video-playing .cmr-banner-yt-wrap {
+        opacity: 1;
+        pointer-events: auto;
     }
     .cmr-audio-breadcrumbs {
         font-size: 11px;
@@ -400,6 +427,11 @@ while ( have_posts() ) :
 <?php
 $audio_only = get_post_meta( get_the_ID(), '_cmr_media_audio_only', true );
 $is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|wav|ogg|m4a)$/i', $media_url) || $audio_only === '1';
+$is_youtube = strpos($media_url, 'youtube.com') !== false || strpos($media_url, 'youtu.be') !== false;
+$yt_video_id = '';
+if ($is_youtube && preg_match( '%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})%i', $media_url, $match )) {
+    $yt_video_id = $match[1];
+}
 
 // Use the provided media url directly
 ?>
@@ -407,9 +439,14 @@ $is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|
 <div class="cmr-media-single-wrapper <?php echo $is_audio_post ? 'cmr-audio-mode' : ''; ?>">
     <?php if ($is_audio_post): ?>
         
-        <!-- Audio Banner -->
-        <div class="cmr-audio-banner" style="background-image: url('<?php echo esc_url($thumbnail_url); ?>');">
+        <!-- Audio / Podcast Banner -->
+        <div class="cmr-audio-banner" id="cmr-audio-banner" style="background-image: url('<?php echo esc_url($thumbnail_url); ?>');">
             <div class="cmr-audio-banner-overlay"></div>
+            <?php if ($is_youtube && $yt_video_id && $audio_only !== '1'): ?>
+                <div class="cmr-banner-yt-wrap">
+                    <div id="cmr-yt-invisible-player" data-ytid="<?php echo esc_attr($yt_video_id); ?>" data-show-video="1"></div>
+                </div>
+            <?php endif; ?>
             <div class="cmr-audio-banner-content">
                 <div class="cmr-audio-breadcrumbs">
                     <a href="/">CMR Live</a> &rsaquo; <a href="#"><?php echo esc_html(ucwords(strtolower($media_type))); ?></a> &rsaquo; <?php the_title(); ?>
@@ -459,15 +496,10 @@ $is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|
                 </div>
             </div>
             <?php 
-            $is_youtube = strpos($media_url, 'youtube.com') !== false || strpos($media_url, 'youtu.be') !== false;
-            if ($is_youtube): 
-                $video_id = '';
-                if ( preg_match( '%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})%i', $media_url, $match ) ) {
-                    $video_id = $match[1];
-                }
+            if ($is_youtube && $yt_video_id && $audio_only === '1'): 
             ?>
-                <div id="cmr-yt-invisible-player" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; top:0; left:0;" data-ytid="<?php echo esc_attr($video_id); ?>"></div>
-            <?php else: ?>
+                <div id="cmr-yt-invisible-player" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; top:0; left:0;" data-ytid="<?php echo esc_attr($yt_video_id); ?>" data-show-video="0"></div>
+            <?php elseif (!$is_youtube): ?>
                 <audio id="cmr-native-audio" src="<?php echo esc_url($media_url); ?>" preload="metadata"></audio>
             <?php endif; ?>
         </div>
@@ -831,6 +863,8 @@ endwhile;
             // ============================================
             playerType = 'youtube-audio';
             var ytid = invisibleYtEl.getAttribute('data-ytid');
+            var showBannerVideo = invisibleYtEl.getAttribute('data-show-video') === '1';
+            var audioBannerEl = document.getElementById('cmr-audio-banner');
             var ytAudioPlayer = null;
             var ytDuration = 0;
             var ytTimeUpdateInterval = null;
@@ -850,10 +884,10 @@ endwhile;
             function initInvisibleYt() {
                 if (ytAudioPlayer) return;
                 ytAudioPlayer = new YT.Player('cmr-yt-invisible-player', {
-                    height: '1',
-                    width: '1',
+                    height: showBannerVideo ? '100%' : '1',
+                    width: showBannerVideo ? '100%' : '1',
                     videoId: ytid,
-                    playerVars: { 'playsinline': 1, 'controls': 0 },
+                    playerVars: { 'playsinline': 1, 'controls': 0, 'rel': 0 },
                     events: {
                         'onReady': function(event) {
                             ytReady = true;
@@ -868,6 +902,9 @@ endwhile;
                         'onStateChange': function(event) {
                             if (event.data == YT.PlayerState.PLAYING) {
                                 uiUpdatePlayState(true);
+                                if (showBannerVideo && audioBannerEl) {
+                                    audioBannerEl.classList.add('is-video-playing');
+                                }
                                 if (!ytTimeUpdateInterval) {
                                     ytTimeUpdateInterval = setInterval(function() {
                                         uiUpdateProgress(ytAudioPlayer.getCurrentTime(), ytDuration);
@@ -1059,7 +1096,7 @@ endwhile;
                 }
                 
                 // Scroll to media
-                var banner = document.querySelector('.cmr-media-banner') || document.querySelector('.cmr-audio-player-wrapper');
+                var banner = document.querySelector('.cmr-media-banner') || document.querySelector('.cmr-audio-banner') || document.querySelector('.cmr-audio-player-wrapper');
                 if (banner) {
                     var offset = banner.getBoundingClientRect().top + window.scrollY - 100; // Account for sticky header
                     window.scrollTo({top: offset, behavior: 'smooth'});
