@@ -13,13 +13,13 @@ get_header();
 <style>
 .cmr-media-archive-wrap {
     background: #ffffff;
-    padding: 135px 0 90px;
+    padding: 30px 0 90px;
     min-height: 60vh;
 }
 .cmr-media-archive-container {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 0 24px;
+    /* padding: 0 24px; */
 }
 .cmr-media-archive-header {
     display: flex;
@@ -199,7 +199,7 @@ get_header();
 }
 @media (max-width: 640px) {
     .cmr-media-archive-wrap {
-        padding: 105px 0 60px;
+        padding: 20px 16px 60px;
     }
     .cmr-media-archive-title {
         font-size: 32px;
@@ -216,13 +216,12 @@ get_header();
         <div class="cmr-media-archive-header">
             <div>
                 <div class="cmr-media-archive-kicker">CMR Live</div>
-                <h1 class="cmr-media-archive-title">Podcasts, Videos &amp; Top Views</h1>
+                <h1 class="cmr-media-archive-title">Podcasts &amp; Top Views</h1>
             </div>
             <div class="cmr-media-archive-filters" role="tablist" aria-label="Filter media by type">
                 <button type="button" class="cmr-media-filter-btn is-active" data-filter="all">All</button>
                 <button type="button" class="cmr-media-filter-btn" data-filter="podcast">Podcast</button>
-                <button type="button" class="cmr-media-filter-btn" data-filter="top views">Top Views</button>
-                <button type="button" class="cmr-media-filter-btn" data-filter="video">Videos</button>
+                <button type="button" class="cmr-media-filter-btn" data-filter="top view">Top Views</button>
             </div>
         </div>
 
@@ -290,9 +289,10 @@ document.addEventListener('DOMContentLoaded', function() {
             btns.forEach(function(b) { b.classList.remove('is-active'); });
             this.classList.add('is-active');
 
+            var normFilter = filter.replace(/[\s_-]+/g, '');
             cards.forEach(function(card) {
-                var type = (card.getAttribute('data-media-type') || '').toLowerCase();
-                if (filter === 'all' || type.indexOf(filter) !== -1) {
+                var type = (card.getAttribute('data-media-type') || '').toLowerCase().replace(/[\s_-]+/g, '');
+                if (normFilter === 'all' || type.indexOf(normFilter) !== -1) {
                     card.style.display = '';
                 } else {
                     card.style.display = 'none';
