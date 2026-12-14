@@ -14168,6 +14168,43 @@ html body .elementor-13499 .elementor-element-ba501f5 {
     }
 }
 
+/* ==========================================================================
+   Homepage Mobile Header (non-sticky): White logo & hamburger menu icon
+   ========================================================================== */
+@media (max-width: 1024px) {
+    body.home .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .header-logo img,
+    body.home .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .header-logo img,
+    body.page-id-14 .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .header-logo img,
+    body.page-id-14 .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .header-logo img {
+        filter: brightness(0) invert(1) !important;
+    }
+
+    body.home .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle,
+    body.home .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile),
+    body.home .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle,
+    body.home .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile),
+    body.page-id-14 .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle,
+    body.page-id-14 .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile),
+    body.page-id-14 .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle,
+    body.page-id-14 .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile) {
+        border-color: rgba(255, 255, 255, 0.7) !important;
+        color: #ffffff !important;
+    }
+
+    body.home .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle::before,
+    body.home .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile)::before,
+    body.home .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle::before,
+    body.home .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile)::before,
+    body.page-id-14 .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle::before,
+    body.page-id-14 .elementor-element-bea96aa:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile)::before,
+    body.page-id-14 .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .menuBar-toggle::before,
+    body.page-id-14 .elementor-element-88e448f:not(.mas-sticky-header):not(.elementor-sticky--effects) .quanto-menu-toggle:not(.mobile)::before {
+        background: #ffffff !important;
+        box-shadow: 0 -6px 0 0 #ffffff, 0 6px 0 0 #ffffff !important;
+    }
+}
+
+
 
 
 
