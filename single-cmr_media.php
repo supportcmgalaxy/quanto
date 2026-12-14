@@ -32,7 +32,7 @@ while ( have_posts() ) :
     .cmr-media-single-wrapper {
         font-family: inherit;
         background-color: #fff;
-        padding-bottom: 80px;
+        padding-bottom: 40px;
         margin-top: 0;
     }
     
@@ -399,7 +399,10 @@ while ( have_posts() ) :
 
 <?php
 $audio_only = get_post_meta( get_the_ID(), '_cmr_media_audio_only', true );
-$is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|wav|ogg|m4a)$/i', $media_url) || $audio_only === '1';
+$is_youtube_url = strpos($media_url, 'youtube.com') !== false || strpos($media_url, 'youtu.be') !== false;
+$is_video_file = (bool) preg_match('/\.(mp4|webm|mov|m4v)$/i', $media_url);
+$is_audio_file = (bool) preg_match('/\.(mp3|wav|ogg|m4a)$/i', $media_url);
+$is_audio_post = $is_audio_file || $audio_only === '1' || (strtoupper($media_type) === 'PODCAST' && !$is_youtube_url && !$is_video_file);
 
 // Use the provided media url directly
 ?>
@@ -617,9 +620,6 @@ $is_audio_post = (strtoupper($media_type) === 'PODCAST') || preg_match('/\.(mp3|
     </div> <!-- Closes cmr-container -->
 </div> <!-- Closes cmr-media-single-wrapper -->
 
-<!-- CTA Banner Section via Elementor Template -->
-<?php echo do_shortcode('[cmr_global_cta_banner]'); ?>
-
 <!-- Related Media Section -->
 <div class="cmr-related-media-section">
     <div class="cmr-container">
@@ -733,9 +733,9 @@ endwhile;
     var playerType = 'none';
     var audioPlayer = document.getElementById('cmr-native-audio');
 
-    function onYouTubeIframeAPIReady() {
+    function initMainYtVideo() {
         var iframe = document.getElementById('cmr-main-video-player');
-        if (iframe && iframe.tagName.toLowerCase() === 'iframe') {
+        if (iframe && iframe.tagName.toLowerCase() === 'iframe' && !player && typeof YT !== 'undefined' && typeof YT.Player !== 'undefined') {
             playerType = 'youtube';
             player = new YT.Player('cmr-main-video-player', {
                 events: {
@@ -745,6 +745,10 @@ endwhile;
                 }
             });
         }
+    }
+
+    function onYouTubeIframeAPIReady() {
+        initMainYtVideo();
     }
     
     function formatTime(seconds) {
@@ -765,6 +769,8 @@ endwhile;
         if (videoEl && videoEl.tagName.toLowerCase() === 'video') {
             playerType = 'html5';
             player = videoEl;
+        } else if (videoEl && videoEl.tagName.toLowerCase() === 'iframe') {
+            initMainYtVideo();
         }
 
         // Audio Player Controls & Elements
@@ -1044,7 +1050,7 @@ endwhile;
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 var time = parseInt(this.getAttribute('data-time'), 10);
-                if (playerType === 'youtube' && player && player.seekTo) {
+                if ((playerType === 'youtube' || playerType === 'youtube-audio') && player && player.seekTo) {
                     player.seekTo(time, true);
                     player.playVideo();
                 } else if (playerType === 'html5' && player) {
@@ -1056,7 +1062,7 @@ endwhile;
                 }
                 
                 // Scroll to media
-                var banner = document.querySelector('.cmr-media-banner');
+                var banner = document.querySelector('.cmr-media-banner') || document.querySelector('.cmr-audio-player-wrapper');
                 if (banner) {
                     var offset = banner.getBoundingClientRect().top + window.scrollY - 100; // Account for sticky header
                     window.scrollTo({top: offset, behavior: 'smooth'});
