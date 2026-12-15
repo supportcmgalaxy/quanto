@@ -14204,6 +14204,43 @@ html body .elementor-13499 .elementor-element-ba501f5 {
     }
 }
 
+/* ==========================================================================
+   WooCommerce Products Grid (Mobile): Exact 16px left/right edge spacing
+   ========================================================================== */
+@media (max-width: 768px) {
+    .elementor-widget-wc-products,
+    .elementor-widget-woocommerce-products,
+    .elementor-widget-wc-products > .elementor-widget-container,
+    .elementor-widget-woocommerce-products > .elementor-widget-container,
+    .e-con:has(> .elementor-widget-wc-products),
+    .e-con:has(> .elementor-widget-woocommerce-products),
+    .e-con-inner:has(> .elementor-widget-wc-products),
+    .e-con-inner:has(> .elementor-widget-woocommerce-products) {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .elementor-wc-products ul.products,
+    .elementor-widget-wc-products ul.products,
+    .elementor-widget-woocommerce-products ul.products {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .elementor-wc-products ul.products li.product,
+    .elementor-widget-wc-products ul.products li.product,
+    .elementor-widget-woocommerce-products ul.products li.product {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+
 
 
 
