@@ -3759,5 +3759,68 @@ add_action('template_redirect', function() {
     });
 });
 
+/**
+ * Serve /llms.txt from WP option (editable in WP Admin -> Settings -> llms.txt) or theme file fallback.
+ */
+add_action( 'template_redirect', function() {
+    $req_path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+    if ( $req_path !== 'llms.txt' ) {
+        return;
+    }
+    $content = get_option( 'cmr_llms_txt_content', '' );
+    if ( $content === '' ) {
+        $llms_file = get_theme_file_path( 'llms.txt' );
+        if ( file_exists( $llms_file ) ) {
+            $content = file_get_contents( $llms_file );
+        }
+    }
+    if ( $content !== '' ) {
+        status_header( 200 );
+        header( 'Content-Type: text/plain; charset=utf-8' );
+        echo $content;
+        exit;
+    }
+} );
+
+add_action( 'admin_menu', function() {
+    add_options_page(
+        'llms.txt Editor',
+        'llms.txt',
+        'manage_options',
+        'cmr-llms-txt',
+        'cmr_render_llms_txt_admin_page'
+    );
+} );
+
+function cmr_render_llms_txt_admin_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    if ( isset( $_POST['cmr_llms_txt_save'] ) && check_admin_referer( 'cmr_llms_txt_nonce' ) ) {
+        $new_content = isset( $_POST['cmr_llms_txt_content'] ) ? wp_unslash( $_POST['cmr_llms_txt_content'] ) : '';
+        update_option( 'cmr_llms_txt_content', $new_content );
+        echo '<div class="notice notice-success is-dismissible"><p>llms.txt saved successfully.</p></div>';
+    }
+    $content = get_option( 'cmr_llms_txt_content', '' );
+    if ( $content === '' ) {
+        $llms_file = get_theme_file_path( 'llms.txt' );
+        if ( file_exists( $llms_file ) ) {
+            $content = file_get_contents( $llms_file );
+        }
+    }
+    ?>
+    <div class="wrap">
+        <h1>llms.txt</h1>
+        <p>Edit the content served at <a href="<?php echo esc_url( home_url( '/llms.txt' ) ); ?>" target="_blank"><?php echo esc_html( home_url( '/llms.txt' ) ); ?></a>.</p>
+        <form method="post">
+            <?php wp_nonce_field( 'cmr_llms_txt_nonce' ); ?>
+            <textarea name="cmr_llms_txt_content" rows="22" style="width:100%;max-width:900px;font-family:monospace;font-size:13px;line-height:1.5;"><?php echo esc_textarea( $content ); ?></textarea>
+            <p><button type="submit" name="cmr_llms_txt_save" class="button button-primary">Save llms.txt</button></p>
+        </form>
+    </div>
+    <?php
+}
+
+
 
 

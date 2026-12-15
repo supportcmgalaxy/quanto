@@ -1,0 +1,18 @@
+# CyberMedia Research (CMR)
+
+> CyberMedia Research (CMR) is an independent market intelligence, industry research, and strategic advisory firm helping enterprises navigate technology, telecom, automotive, consumer tech, and digital supply chain markets.
+
+## Core Pages
+- [Home](https://cmrindia.com/): Overview of CMR's market intelligence, research reports, and advisory services.
+- [About Us](https://cmrindia.com/about-us/): Purpose, vision, mission, and leadership team.
+- [Leadership](https://cmrindia.com/leadership/): Executive leadership and analysts.
+- [Contact Us](https://cmrindia.com/contact-us/): Inquiries, analyst consultations, and office locations.
+
+## What We Do
+- [Industry Intelligence](https://cmrindia.com/industry-intelligence/): Market intelligence, syndicated research, and industry trackers.
+- [Consulting & Advisory](https://cmrindia.com/consulting-advisory/): Strategic research, go-to-market, and bespoke consulting.
+
+## What We Think & Media
+- [Market Updates](https://cmrindia.com/market-updates/): Real-time market updates and research briefs.
+- [Viewpoints](https://cmrindia.com/viewpoints/): Analyst perspectives and thought leadership.
+- [CMR Live (Podcasts & Top Views)](https://cmrindia.com/cmr_media/): Podcasts, executive interviews, and video insights.
