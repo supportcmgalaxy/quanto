@@ -14347,9 +14347,15 @@ html body .elementor-13499 .elementor-element-ba501f5 {
 /* ==========================================================================
    Single Product Page: Reduce top space & remove image/related card radius
    ========================================================================== */
-body.single-product .custom-product-container {
+body.single-product .quanto-page-section {
     padding-top: 24px !important;
+}
+body.single-product .custom-product-container {
+    padding-top: 16px !important;
     margin-top: 0 !important;
+}
+body.single-product .custom-product-actions-row {
+    margin-top: 24px !important;
 }
 body.single-product .custom-product-main-image,
 body.single-product .custom-product-main-image img,
