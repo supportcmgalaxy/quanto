@@ -1618,10 +1618,6 @@ button.button.alt.single_add_to_cart_button:hover::after {
 
 
 
-}
-
-
-
 
 
 
@@ -14451,6 +14447,22 @@ body.single-product .custom-product-tabs-wrapper ul.products li.product img {
     body.single-product .woocommerce-tabs ul.tabs li a {
         font-size: 14px !important;
         white-space: nowrap !important;
+    }
+
+    body.single-product .cmr-rating-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 20px !important;
+    }
+    body.single-product .cmr-rating-summary {
+        min-width: 110px !important;
+        flex-shrink: 0 !important;
+    }
+    body.single-product .cmr-rating-bars {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
     }
 
     /* [cmr_market_updates] (Mobile): Center-align left header & View all button */
