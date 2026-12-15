@@ -14259,6 +14259,17 @@ html body .elementor-13499 .elementor-element-ba501f5 {
 }
 
 @media (max-width: 768px) {
+    body.single-product .quanto-page-section,
+    body.single-product .quanto-page-section .container,
+    body.single-product .quanto-page-section .row {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
     body.single-product .custom-product-container {
         padding-top: 16px !important;
         margin-top: 0 !important;
@@ -14357,6 +14368,17 @@ body.single-product .custom-product-tabs-wrapper ul.products li.product img {
    Single Product Page (Mobile): Fix horizontal overflow, buttons & tabs
    ========================================================================== */
 @media (max-width: 768px) {
+    body.single-product .quanto-page-section,
+    body.single-product .quanto-page-section .container,
+    body.single-product .quanto-page-section .row {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
     body.single-product .custom-product-container {
         padding-top: 16px !important;
         margin-top: 0 !important;
