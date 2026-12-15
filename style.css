@@ -14308,17 +14308,9 @@ html body .elementor-13499 .elementor-element-ba501f5 {
 }
 
 /* ==========================================================================
-   Footer (Mobile): Reduce CMR logo width
+   Footer (Mobile): Center-align social icons
    ========================================================================== */
 @media (max-width: 767px) {
-    .elementor-13499 .elementor-widget-image img,
-    .elementor-13499 .elementor-widget-quantologo img,
-    footer.footer img[src*="logo" i] {
-        max-width: 140px !important;
-        width: 140px !important;
-        height: auto !important;
-    }
-
     html body .elementor-13499 .elementor-element-26bbc75 > .e-div-block-base,
     html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon,
     html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon-wrapper,
