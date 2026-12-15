@@ -14359,8 +14359,6 @@ body.single-product .custom-product-tabs-wrapper ul.products li.product img {
 @media (max-width: 768px) {
     body.single-product .custom-product-container {
         padding-top: 16px !important;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
         margin-top: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
