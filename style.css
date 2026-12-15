@@ -14268,21 +14268,83 @@ html body .elementor-13499 .elementor-element-ba501f5 {
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
-        gap: 12px !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
         margin-top: 20px !important;
     }
-    body.single-product .custom-product-actions-row .custom-talk-analyst-btn,
+    body.single-product .custom-product-actions-row .custom-talk-analyst-btn {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 11px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
     body.single-product .custom-product-actions-row .custom-download-button-wrapper {
-        flex: 1 1 50% !important;
-        width: 50% !important;
-        padding-left: 12px !important;
-        padding-right: 12px !important;
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
     }
     body.single-product .custom-product-actions-row .custom-download-button-wrapper button,
     body.single-product .custom-product-actions-row .custom-download-button-wrapper .single_add_to_cart_button {
         width: 100% !important;
+        padding: 11px 12px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Industry Intelligence (Mobile): 16px left/right hero & button spacing */
+    .elementor-element-50e1f31,
+    [data-id="50e1f31"] {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box !important;
     }
 }
+
+/* ==========================================================================
+   Footer (Mobile): Reduce CMR logo width
+   ========================================================================== */
+@media (max-width: 767px) {
+    .elementor-13499 .elementor-widget-image img,
+    .elementor-13499 .elementor-widget-quantologo img,
+    footer.footer img[src*="logo" i] {
+        max-width: 140px !important;
+        width: 140px !important;
+        height: auto !important;
+    }
+
+    html body .elementor-13499 .elementor-element-26bbc75 > .e-div-block-base,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon-wrapper,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image .elementor-widget-container,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image .wcf--image,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-icon .elementor-icon svg,
+    html body .elementor-13499 .elementor-element-26bbc75 .elementor-widget-wcf--image img {
+        display: block !important;
+        width: 20px !important;
+        height: 20px !important;
+        margin: 0 !important;
+    }
+}
+
 
 
 
