@@ -14432,6 +14432,31 @@ body.single-product .custom-product-tabs-wrapper ul.products li.product img {
         font-size: 14px !important;
         white-space: nowrap !important;
     }
+
+    /* [cmr_market_updates] (Mobile): Center-align left header & View all button */
+    #cmr-market-updates .cmr-mu-left,
+    .cmr-market-updates-section .cmr-mu-left {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+    #cmr-market-updates .cmr-mu-title,
+    #cmr-market-updates .cmr-mu-desc,
+    .cmr-market-updates-section .cmr-mu-title,
+    .cmr-market-updates-section .cmr-mu-desc {
+        text-align: center !important;
+    }
+    #cmr-market-updates .cmr-mu-left .elementor-widget-button,
+    #cmr-market-updates .cmr-mu-left .elementor-button-wrapper,
+    .cmr-market-updates-section .cmr-mu-left .elementor-widget-button,
+    .cmr-market-updates-section .cmr-mu-left .elementor-button-wrapper {
+        align-self: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
 }
 
 
