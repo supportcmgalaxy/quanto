@@ -14408,10 +14408,15 @@ body.single-product .custom-product-tabs-wrapper ul.products li.product img {
         padding: 0 !important;
         box-sizing: border-box !important;
     }
+    body.single-product .custom-product-actions-row .custom-download-button-wrapper form.cart {
+        width: 100% !important;
+        margin: 0 !important;
+    }
     body.single-product .custom-product-actions-row .custom-download-button-wrapper button,
     body.single-product .custom-product-actions-row .custom-download-button-wrapper .single_add_to_cart_button {
         width: 100% !important;
-        padding: 11px 10px !important;
+        min-width: 0 !important;
+        padding: 10px 8px !important;
         font-size: 13px !important;
         box-sizing: border-box !important;
     }
