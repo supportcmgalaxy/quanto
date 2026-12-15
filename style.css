@@ -14337,6 +14337,104 @@ html body .elementor-13499 .elementor-element-ba501f5 {
     }
 }
 
+/* ==========================================================================
+   Single Product Page: Reduce top space & remove image/related card radius
+   ========================================================================== */
+body.single-product .custom-product-container {
+    padding-top: 24px !important;
+    margin-top: 0 !important;
+}
+body.single-product .custom-product-main-image,
+body.single-product .custom-product-main-image img,
+body.single-product .custom-product-tabs-wrapper .cmr-related-report-card,
+body.single-product .custom-product-tabs-wrapper .cmr-related-report-card img,
+body.single-product .custom-product-tabs-wrapper ul.products li.product,
+body.single-product .custom-product-tabs-wrapper ul.products li.product img {
+    border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   Single Product Page (Mobile): Fix horizontal overflow, buttons & tabs
+   ========================================================================== */
+@media (max-width: 768px) {
+    body.single-product .custom-product-container {
+        padding-top: 16px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        margin-top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    body.single-product .custom-product-top-row,
+    body.single-product .custom-product-image-col,
+    body.single-product .custom-product-info-col,
+    body.single-product .custom-product-main-image,
+    body.single-product .custom-product-main-image img {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        height: auto !important;
+    }
+    body.single-product .custom-product-info-col h1,
+    body.single-product .product_title {
+        font-size: 26px !important;
+        line-height: 1.25 !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+    }
+    body.single-product .custom-product-actions-row {
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    body.single-product .custom-product-actions-row .custom-talk-analyst-btn {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 11px 10px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+    body.single-product .custom-product-actions-row .custom-download-button-wrapper {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+    body.single-product .custom-product-actions-row .custom-download-button-wrapper button,
+    body.single-product .custom-product-actions-row .custom-download-button-wrapper .single_add_to_cart_button {
+        width: 100% !important;
+        padding: 11px 10px !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+    }
+    body.single-product .custom-product-tabs-nav,
+    body.single-product .woocommerce-tabs ul.tabs {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px 18px !important;
+        max-width: 100% !important;
+    }
+    body.single-product .custom-product-tabs-nav li a,
+    body.single-product .woocommerce-tabs ul.tabs li a {
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+}
+
+
+
+
+
+
+
 
 
 
