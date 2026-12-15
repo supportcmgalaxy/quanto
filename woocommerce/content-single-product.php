@@ -26,6 +26,12 @@ if ( post_password_required() ) {
 ?>
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'custom-product-container', $product ); ?>>
 
+	<?php if ( function_exists( 'woocommerce_breadcrumb' ) ) : ?>
+		<div class="custom-product-breadcrumb">
+			<?php woocommerce_breadcrumb( array( 'delimiter' => ' <span class="cmr-bc-sep">&rsaquo;</span> ' ) ); ?>
+		</div>
+	<?php endif; ?>
+
 	<div class="custom-product-top-row">
 		<!-- Left Column: Product Gallery / Image -->
 		<div class="custom-product-image-col">
@@ -113,19 +119,6 @@ if ( post_password_required() ) {
 				<?php echo $product->get_price_html(); ?>
 			</div>
 
-			<!-- Action Buttons Row -->
-			<div class="custom-product-actions-row">
-				<!-- Download Button (WooCommerce Single Product Add to Cart Form) -->
-				<div class="custom-download-button-wrapper">
-					<?php woocommerce_template_single_add_to_cart(); ?>
-				</div>
-
-				<!-- Talk to Analyst Button (Opens Elementor Popup 7637) -->
-				<a class="custom-talk-analyst-btn" href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6Ijc2MzciLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D">
-					Talk to an Analyst <svg class="arrow-up-right" viewBox="0 0 15 15" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-left: 8px;"><path d="M2.04895 4.52205V3.54978C2.07104 3.12993 2.4025 2.79848 2.80025 2.79848L11.396 2.77638C11.8159 2.79848 12.1473 3.12993 12.1473 3.52768V12.1455C12.1473 12.5433 11.8159 12.8747 11.396 12.8968H10.4237C10.0039 12.8747 9.67244 12.5433 9.65035 12.1234L9.78293 6.90853L3.44106 13.2504C3.1317 13.5598 2.68976 13.5598 2.3804 13.2504L1.6733 12.5433C1.38603 12.256 1.36394 11.792 1.6733 11.4826L8.01516 5.14077L2.82234 5.29545C2.4025 5.27335 2.04895 4.96399 2.04895 4.52205Z" fill="currentColor"></path></svg>
-				</a>
-			</div>
-
 			<!-- Guaranteed Safe Checkout -->
 			<div class="custom-safe-checkout">
 				<span class="safe-checkout-label">Guaranteed safe checkout</span>
@@ -159,6 +152,19 @@ if ( post_password_required() ) {
 					<a href="https://api.whatsapp.com/send?text=<?php echo $share_title; ?>%20<?php echo $share_url; ?>" class="share-btn" target="_blank" rel="noopener" title="Share on WhatsApp">
 						<i class="fa-brands fa-whatsapp"></i>
 					</a>
+				</div>
+			</div>
+
+			<!-- Action Buttons Row -->
+			<div class="custom-product-actions-row">
+				<!-- Talk to Analyst Button (Opens Elementor Popup 7637) -->
+				<a class="custom-talk-analyst-btn" href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6Ijc2MzciLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D">
+					Talk to an Analyst <svg class="arrow-up-right" viewBox="0 0 15 15" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-left: 8px;"><path d="M2.04895 4.52205V3.54978C2.07104 3.12993 2.4025 2.79848 2.80025 2.79848L11.396 2.77638C11.8159 2.79848 12.1473 3.12993 12.1473 3.52768V12.1455C12.1473 12.5433 11.8159 12.8747 11.396 12.8968H10.4237C10.0039 12.8747 9.67244 12.5433 9.65035 12.1234L9.78293 6.90853L3.44106 13.2504C3.1317 13.5598 2.68976 13.5598 2.3804 13.2504L1.6733 12.5433C1.38603 12.256 1.36394 11.792 1.6733 11.4826L8.01516 5.14077L2.82234 5.29545C2.4025 5.27335 2.04895 4.96399 2.04895 4.52205Z" fill="currentColor"></path></svg>
+				</a>
+
+				<!-- Download Button (WooCommerce Single Product Add to Cart Form) -->
+				<div class="custom-download-button-wrapper">
+					<?php woocommerce_template_single_add_to_cart(); ?>
 				</div>
 			</div>
 		</div>
