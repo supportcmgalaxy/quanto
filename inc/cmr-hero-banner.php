@@ -322,7 +322,7 @@ function cmr_hero_banner_shortcode($atts) {
       section.hero,
       .hero {
         position: relative !important;
-        min-height: 100vh !important;
+        min-height: 90vh !important;
         overflow: hidden !important;
         display: flex !important;
         flex-direction: column !important;
