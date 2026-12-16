@@ -11307,7 +11307,7 @@ body[class*="single-quanto_team"] #smooth-content {
   body.single-quanto_team [data-id="953c2ba"] {
     position: -webkit-sticky !important;
     position: sticky !important;
-    top: 130px !important;
+    top: 0px !important;
     align-self: flex-start !important;
     z-index: 10 !important;
     height: fit-content !important;
